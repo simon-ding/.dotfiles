@@ -199,7 +199,7 @@ function linux_envs {
   source /etc/os-release
   if [[ "$ID" == "bazzite" ]]; then
     #pass, already sourced in homebrew section
-  elif [[ "$ID" == "arch" ]]; then
+  elif [[ "$ID" == "arch" || "$ID" == "alpine" ]]; then
     source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
     source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
   else
