@@ -147,6 +147,26 @@ extract() { # 解压函数，支持多种格式
   fi
 }
 
+sysupgrade() {
+    local host="${1:?用法: sysupgrade <ssh主机>}"
+
+    ssh -t "$host" '
+        set -e
+
+        if command -v apt-get >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get upgrade -y
+            sudo apt-get autoremove -y
+        elif command -v apk >/dev/null 2>&1; then
+            sudo apk update
+            sudo apk upgrade
+        else
+            echo "不支持的包管理器" >&2
+            exit 1
+        fi
+    '
+}
+
 serve() {
   local port="${1:-8080}"
   echo "🚀 Serving current directory at http://localhost:$port"
@@ -227,8 +247,8 @@ export HOMEBREW_BOTTLE_DOMAIN="https://mirrors.ustc.edu.cn/homebrew-bottles"
 export HOMEBREW_API_DOMAIN="https://mirrors.ustc.edu.cn/homebrew-bottles/api"
 
 # flutter china mirror
-export PUB_HOSTED_URL="https://pub.flutter-io.cn"
-export FLUTTER_STORAGE_BASE_URL="https://storage.flutter-io.cn"
+#export PUB_HOSTED_URL="https://pub.flutter-io.cn"
+#export FLUTTER_STORAGE_BASE_URL="https://storage.flutter-io.cn"
 
 # fzf, bat, fd 配置
 if command -v fzf > /dev/null 2>&1; then
